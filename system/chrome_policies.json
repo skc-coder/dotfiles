@@ -8,6 +8,14 @@
   "DefaultSearchProviderName": "Brave Search",
   "DefaultSearchProviderSearchURL": "https://search.brave.com/search?q=%s",
   "ForceSafeSearch": true,
+  "URLBlocklist": [
+    "*://*.minecraft.net/*",
+    "*://*.roblox.com/*",
+    "*://*.sober.app/*",
+    "*://*.rbxcdn.com/*",
+    "*://*.minecraftservices.com/*",
+    "*://*.mojang.com/*"
+  ],
   "PinnedTabs": [
     "https://mail.proton.com",
     "https://outlook.live.com/mail/",

@@ -1,5 +1,24 @@
 # Project Change & Task History
 
+## [2026-10-09] Complete Permanent Block for Minecraft, Roblox, Sober, & Associated Websites
+
+### User Request / Problem
+- Permanently block Minecraft, Roblox, Sober, and related applications, launchers, and websites completely (prevent processes, clients, and web domains from opening).
+
+### Implementation Summary
+1. **Application & Process Killer Daemon**:
+   - Updated [/home/skc/dev/dotfiles/stow/scripts/.local/bin/system/game-blocker.sh](file:///home/skc/dev/dotfiles/stow/scripts/.local/bin/system/game-blocker.sh).
+   - Expanded `BLOCKED_PATTERN` to permanently target `roblox`, `sober`, `vinegar`, `grapejuice`, `minecraft`, `prism`, `multimc`, `lunarclient`, `lunar`, `tlauncher`, `curseforge`, and `modrinth`.
+   - Set `DAILY_LIMIT_SECONDS=0` for immediate zero-tolerance kill loop (0.2s polling).
+   - Added process daemon execution to [/home/skc/dev/dotfiles/stow/sway/.config/sway/config.d/04_autostart.conf](file:///home/skc/dev/dotfiles/stow/sway/.config/sway/config.d/04_autostart.conf) for automated background enforcement on boot.
+
+2. **Browser Domain & Website Blocking**:
+   - Configured system-wide managed browser policies (`URLBlocklist`) across Firefox, Brave, Chrome, and Chromium:
+     - [/home/skc/dev/dotfiles/system/firefox_policies.json](file:///home/skc/dev/dotfiles/system/firefox_policies.json)
+     - [/home/skc/dev/dotfiles/system/brave_policies.json](file:///home/skc/dev/dotfiles/system/brave_policies.json)
+     - [/home/skc/dev/dotfiles/system/chrome_policies.json](file:///home/skc/dev/dotfiles/system/chrome_policies.json)
+   - Blocked web access to `minecraft.net`, `roblox.com`, `sober.app`, `rbxcdn.com`, `minecraftservices.com`, and `mojang.com`.
+
 ## [2026-09-27] Specific Window Type Floating Rule Fix
 
 ### User Request

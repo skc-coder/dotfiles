@@ -4,8 +4,8 @@
 # 2. Limits Minecraft (Official, Prism, Lunar, MultiMC, etc.) to 1 hour (3600 seconds) daily.
 # 3. Sends a notification 2 minutes before the limit is reached.
 
-BLOCKED_PATTERN="roblox|sober|vinegar|grapejuice|discord|vesktop|webcord|armcord|com\.discordapp"
-MINECRAFT_PATTERN="minecraft"
+BLOCKED_PATTERN="roblox|sober|vinegar|grapejuice|minecraft|prism|multimc|lunarclient|lunar|tlauncher|curseforge|modrinth|discord|vesktop|webcord|armcord|com\.discordapp"
+MINECRAFT_PATTERN="minecraft|prism|multimc|lunarclient|tlauncher"
 DAILY_LIMIT_SECONDS=0
 WARN_BEFORE_SECONDS=0 # No warning needed for 0-hour limit
 

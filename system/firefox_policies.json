@@ -9,6 +9,14 @@
       "ProviderURL": "https://dns.nextdns.io/88683e",
       "Locked": true
     },
+    "URLBlocklist": [
+      "*://*.minecraft.net/*",
+      "*://*.roblox.com/*",
+      "*://*.sober.app/*",
+      "*://*.rbxcdn.com/*",
+      "*://*.minecraftservices.com/*",
+      "*://*.mojang.com/*"
+    ],
     "Preferences": {
       "toolkit.telemetry.enabled": { "Value": false, "Status": "locked" },
       "toolkit.telemetry.unified": { "Value": false, "Status": "locked" },
