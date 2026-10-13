@@ -17,7 +17,7 @@ application/toml=org.kde.kate.desktop;
 application/x-tiled-tsx=org.kde.kate.desktop;
 text/css=org.x.editor.desktop;dev.zed.Zed.desktop;nvim.desktop;
 inode/directory=appimagekit_77cda6033c77f7afeab64cba91ba5096-Obsidian.desktop;org.kde.kate.desktop;dev.zed.Zed.desktop;
-video/mp4=vlc.desktop;
+video/mp4=mpv.desktop;vlc.desktop;
 audio/x-opus+ogg=vlc.desktop;
 text/x-python=org.kde.kate.desktop;dev.zed.Zed.desktop;
 application/json=dev.zed.Zed.desktop;
@@ -47,6 +47,7 @@ audio/mpeg=vlc.desktop;
 application/x-php=dev.zed.Zed.desktop;org.kde.kate.desktop;
 application/vnd.sqlite3=sqlitebrowser.desktop;dev.zed.Zed.desktop;
 application/x-shellscript=nvim.desktop;
+application/vnd.apple.mpegurl=org.x.editor.desktop;
 
 [Default Applications]
 text/html=userapp-Nightly-YMW0U3.desktop
