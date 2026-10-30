@@ -49,6 +49,7 @@ application/vnd.sqlite3=sqlitebrowser.desktop;dev.zed.Zed.desktop;
 application/x-shellscript=nvim.desktop;
 application/vnd.apple.mpegurl=org.x.editor.desktop;
 application/vnd.appimage=appimagelauncher.desktop;gnome-disk-image-mounter.desktop;
+text/x-rst=org.x.editor.desktop;
 
 [Default Applications]
 text/html=userapp-Nightly-YMW0U3.desktop
