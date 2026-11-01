@@ -286,3 +286,24 @@
 
    - Committed changes and pushed to remote GitHub repository (`main` branch).
 
+## [2026-11-01 15:47 IST] Fix Sway Autostart MEGAsync Blackout Crash and Add Reload Shortcut Fallback
+
+### User Request / Problem
+- User experienced a screen blackout right after login.
+- Identified that MEGAsync launched immediately on Sway startup, before Xwayland/compositor were fully settled, triggering a fatal `OsAbort` / `FatalError` crash in `Xwayland` and `libgallium`, freezing/blanking the display.
+- `$mod+Shift+r` did not work as expected during issues.
+- User requested to delay MEGAsync startup so it doesn't crash early on boot.
+
+### Implementation Summary
+1. **GitHub Issue Tracking**:
+   - Created issue `#1` on `skc-coder/dotfiles` via `gh issue create`.
+2. **Delayed MEGAsync Autostart**:
+   - Modified `stow/sway/.config/sway/config.d/04_autostart.conf` to delay MEGAsync execution by 8 seconds (`exec sh -c 'sleep 8 && exec ~/.local/bin/megasync' &`).
+3. **Explicit Platform Fix**:
+   - Updated `stow/scripts/.local/bin/system/megasync` wrapper to pass `QT_QPA_PLATFORM=xcb` to prevent Wayland/Xwayland GL integration mismatch crashes.
+4. **Added Additional Reload Keybinding**:
+   - Added standard Sway reload keybinding `$mod+Shift+c reload` in `stow/sway/.config/sway/config.d/05_keybindings.conf` alongside `$mod+Shift+r reload`.
+5. **Validation**:
+   - Ran `sway -C` to verify config syntax with zero errors, and reloaded the active Sway session (`swaymsg reload`).
+
+

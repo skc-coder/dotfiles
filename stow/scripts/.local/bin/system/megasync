@@ -2,7 +2,7 @@
 # megasync - Wrapper script for MEGAsync under Sway
 
 if ! pgrep -x "megasync" > /dev/null; then
-    /usr/bin/megasync "$@" &
+    QT_QPA_PLATFORM=xcb /usr/bin/megasync "$@" &
 else
-    swaymsg '[app_id="(?i)megasync"] focus' || swaymsg '[class="(?i)megasync"] focus' || /usr/bin/megasync "$@" &
+    swaymsg '[app_id="(?i)megasync"] focus' || swaymsg '[class="(?i)megasync"] focus' || QT_QPA_PLATFORM=xcb /usr/bin/megasync "$@" &
 fi
