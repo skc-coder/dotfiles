@@ -41,7 +41,7 @@ Tab Middle Click Close Document=true
 Tabbar Tab Limit=0
 
 [KDE]
-widgetStyle=Fusion
+widgetStyle=kvantum-dark
 
 [KTextEditor Renderer]
 Animate Bracket Matching=false
@@ -134,7 +134,7 @@ SetEditor=false
 1920x1080 screen: Width=623
 
 [UiSettings]
-ColorScheme=BreezeDark
+ColorScheme=KvCurves
 
 [filetree]
 editShade=183,220,246
