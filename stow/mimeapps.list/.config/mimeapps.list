@@ -51,13 +51,15 @@ application/vnd.apple.mpegurl=org.x.editor.desktop;
 application/vnd.appimage=appimagelauncher.desktop;gnome-disk-image-mounter.desktop;
 text/x-rst=org.x.editor.desktop;
 application/x-python-bytecode=sqlitebrowser.desktop;
+application/yaml=org.x.editor.desktop;
+application/vnd.dart=code.desktop;
 
 [Default Applications]
 text/html=userapp-Nightly-YMW0U3.desktop
 x-scheme-handler/http=userapp-Nightly-YMW0U3.desktop
 x-scheme-handler/https=userapp-Nightly-YMW0U3.desktop
-x-scheme-handler/about=opera.desktop
-x-scheme-handler/unknown=opera.desktop
+x-scheme-handler/about=brave-browser.desktop
+x-scheme-handler/unknown=brave-browser.desktop
 x-scheme-handler/chrome=userapp-Nightly-YMW0U3.desktop
 application/x-extension-htm=userapp-Nightly-YMW0U3.desktop
 application/x-extension-html=userapp-Nightly-YMW0U3.desktop
@@ -94,3 +96,4 @@ text/markdown=md.obsidian.Obsidian.desktop
 x-scheme-handler/figma=figma-desktop.desktop
 application/pdf=okularApplication_pdf.desktop
 application/x-python-bytecode=sqlitebrowser.desktop
+application/vnd.dart=code.desktop
