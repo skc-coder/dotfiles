@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# sway-float-rule - Add a specific floating rule for the currently focused window.
+
+set -e
+
+RULES_FILE="$HOME/.config/sway/config.d/07_floating_rules.conf"
+
+INFO=$(swaymsg -t get_tree | python3 -c '
+import json, sys
+def find_focused(node):
+    if node.get("focused"):
+        return node
+    for child in node.get("nodes", []) + node.get("floating_nodes", []):
+        res = find_focused(child)
+        if res:
+            return res
+    return None
+
+n = find_focused(json.load(sys.stdin))
+if not n:
+    sys.exit(1)
+app_id = n.get("app_id") or (n.get("window_properties") or {}).get("class") or ""
+title = n.get("name") or ""
+is_xwayland = "app_id" not in n or n.get("app_id") is None
+print(f"{is_xwayland}\t{app_id}\t{title}")
+')
+
+IFS=$'\t' read -r IS_XWAYLAND APP_ID TITLE <<< "$INFO"
+
+if [ -z "$APP_ID" ] && [ -z "$TITLE" ]; then
+    notify-send -t 1500 "Float Rule" "Could not detect focused window"
+    exit 1
+fi
+
+# Escape double quotes in title
+SAFE_TITLE="${TITLE//\"/\\\"}"
+
+if [ "$IS_XWAYLAND" = "True" ]; then
+    RULE="for_window [class=\"${APP_ID}\" title=\"${SAFE_TITLE}\"] floating enable"
+else
+    RULE="for_window [app_id=\"${APP_ID}\" title=\"${SAFE_TITLE}\"] floating enable"
+fi
+
+if ! grep -Fqx "$RULE" "$RULES_FILE" 2>/dev/null; then
+    echo "$RULE" >> "$RULES_FILE"
+fi
+
+swaymsg floating enable >/dev/null
+swaymsg reload >/dev/null
+notify-send -t 2000 "Added Floating Rule" "$APP_ID — $TITLE"
