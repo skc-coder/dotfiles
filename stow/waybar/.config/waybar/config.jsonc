@@ -10,7 +10,6 @@
         "sway/scratchpad"
     ],
     "modules-center": [
-        "custom/pomodoro",
         "clock"
     ],
     "modules-right": [
@@ -43,15 +42,6 @@
         "show-empty": false,
         "tooltip": true,
         "tooltip-format": "{app}: {title}"
-    },
-    "custom/pomodoro": {
-        "exec": "/home/skc/.local/bin/pomodoro-engine.sh status",
-        "return-type": "json",
-        "format": "{}",
-        "interval": 1,
-        "signal": 9,
-        "on-click": "/home/skc/.local/bin/pomodoro-engine.sh toggle",
-        "on-click-right": "swaymsg exec /home/skc/.local/bin/pomodoro-engine.sh menu"
     },
     "idle_inhibitor": {
         "format": "{icon}",
