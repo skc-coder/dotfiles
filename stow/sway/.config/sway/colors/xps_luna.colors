@@ -1,8 +1,0 @@
-# Steam-Inspired High-Density Gray Dark Theme for Sway
-# Class                 Border  BG      Text    Indicator Child Border
-client.focused          #3880F5 #161B22 #FFFFFF #3880F5   #3880F5
-client.focused_inactive #30363D #0D1117 #8B949E #30363D   #30363D
-client.unfocused        #21262D #0D1117 #6E7681 #21262D   #21262D
-client.urgent           #F85149 #DA3633 #FFFFFF #F85149   #F85149
-client.placeholder      #000000 #0C0C0C #FFFFFF #000000   #0C0C0C
-client.background       #0D1117
