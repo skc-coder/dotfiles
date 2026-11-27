@@ -6,7 +6,7 @@ megasync
 sway
 waybar
 rofi
-flameshot
+swappy
 thunar
 copyq
 keyd
