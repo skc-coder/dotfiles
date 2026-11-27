@@ -4,13 +4,18 @@
 SWAY_CONFIG="$HOME/.config/sway/config"
 
 # 1. Action Selection
-action=$(echo -e "➕ Add New Keybinding\n✏️ Edit / Change Existing Keybinding\n❌ Remove Keybinding\n🔄 Reload Sway Config" | rofi -dmenu -p "Sway Shortcut Manager" -i)
+action=$(echo -e "🔍 View All Keybindings\n➕ Add New Keybinding\n✏️ Edit / Change Existing Keybinding\n❌ Remove Keybinding\n🔄 Reload Sway Config" | rofi -dmenu -p "Sway Shortcut Manager" -i)
 
 if [ -z "$action" ]; then
     exit 0
 fi
 
 case "$action" in
+    *"View"*)
+        grep -hE "^[[:space:]]*(bindsym|bindcode)" "$HOME/.config/sway/config" "$HOME/.config/sway/config.d/"*.conf 2>/dev/null \
+            | sed 's/^[[:space:]]*//' \
+            | rofi -dmenu -p "Sway Keybindings" -i
+        ;;
     *"Add"*)
         keycombo=$(zenity --entry --title="Add Keybinding" --text="Enter Key Combination (e.g., \$mod+Shift+x or Mod4+x):")
         [ -z "$keycombo" ] && exit 0
