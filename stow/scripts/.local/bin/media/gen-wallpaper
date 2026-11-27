@@ -1,66 +1,68 @@
 #!/usr/bin/env python3
-"""Generate monochrome mathematical art wallpaper (harmonic spirograph + wave interference) and apply via swaybg."""
+"""Generate monochrome fractal art wallpaper (Clifford Strange Attractor) and apply via swaybg."""
 
 import math
 import os
 import random
 import subprocess
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image
 
 W, H = 1920, 1080
 OUT = Path.home() / ".cache" / "wallpaper.png"
 
-BASE = (13, 17, 23)       # #0d1117
-SURFACE = (22, 27, 34)    # #161b22
-SILVER = (201, 209, 217)  # #c9d1d9
-MUTED = (139, 148, 158)   # #8b949e
+BASE = (13, 17, 23)  # #0d1117
+
+# Curated Clifford attractor parameters (a, b, c, d) that produce rich fractal structures
+PRESETS = [
+    (-1.4, 1.6, 1.0, 0.7),
+    (1.7, 1.7, 0.6, 1.2),
+    (-1.7, 1.3, -0.1, -1.2),
+    (-1.8, -2.0, -0.5, -0.9),
+    (1.5, -1.8, 1.6, 0.9),
+]
 
 
 def generate() -> None:
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    img = Image.new("RGBA", (W, H), (*BASE, 255))
+    a, b, c, d = random.choice(PRESETS)
+    # Slight random perturbation for uniqueness
+    a += random.uniform(-0.04, 0.04)
+    b += random.uniform(-0.04, 0.04)
 
-    # Subtle radial depth
-    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    gdraw = ImageDraw.Draw(glow)
+    density = bytearray(W * H)
+    x, y = 0.1, 0.1
+    scale_x = W * 0.21
+    scale_y = H * 0.21
     cx, cy = W // 2, H // 2
-    gdraw.ellipse((cx - 520, cy - 520, cx + 520, cy + 520), fill=(*SURFACE, 220))
-    glow = glow.filter(ImageFilter.GaussianBlur(radius=180))
-    img = Image.alpha_composite(img, glow)
 
-    # 1. Harmonic Lissajous / Spirograph Web
-    art = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(art)
+    sin, cos = math.sin, math.cos
+    for _ in range(250_000):
+        nx = sin(a * y) + c * cos(a * x)
+        ny = sin(b * x) + d * cos(b * y)
+        x, y = nx, ny
+        px = int(cx + x * scale_x)
+        py = int(cy + y * scale_y)
+        if 0 <= px < W and 0 <= py < H:
+            idx = py * W + px
+            if density[idx] < 255:
+                density[idx] += 1
 
-    R = random.uniform(260, 340)
-    r = random.uniform(55, 115)
-    d = random.uniform(140, 240)
-    turns = random.randint(14, 24)
-    steps = 4500
+    img = Image.new("RGB", (W, H), BASE)
+    pixels = img.load()
+    br, bg, bb = BASE
+    for py in range(H):
+        row = py * W
+        for px in range(W):
+            v = density[row + px]
+            if v:
+                # Smooth logarithmic tone mapping to crisp silver/grey
+                t = min(1.0, math.log1p(v) / 3.8)
+                r = int(br + (201 - br) * t)
+                g = int(bg + (209 - bg) * t)
+                bl = int(bb + (217 - bb) * t)
+                pixels[px, py] = (r, g, bl)
 
-    pts = []
-    for i in range(steps + 1):
-        t = (i / steps) * turns * 2 * math.pi
-        x = cx + (R - r) * math.cos(t) + d * math.cos(((R - r) / r) * t)
-        y = cy + (R - r) * math.sin(t) - d * math.sin(((R - r) / r) * t)
-        pts.append((x, y))
-
-    draw.line(pts, fill=(*SILVER, 42), width=1)
-
-    # 2. Subtle phase-shifted sine interference waves
-    freq1 = random.uniform(0.003, 0.006)
-    freq2 = random.uniform(0.007, 0.012)
-    phase = random.uniform(0, math.pi)
-    for k in range(18):
-        y_base = H * (0.15 + 0.7 * (k / 17))
-        wave_pts = []
-        for x in range(0, W + 16, 16):
-            y = y_base + 28 * math.sin(x * freq1 + k * 0.35) + 14 * math.cos(x * freq2 + phase)
-            wave_pts.append((x, y))
-        draw.line(wave_pts, fill=(*MUTED, 18), width=1)
-
-    img = Image.alpha_composite(img, art).convert("RGB")
     img.save(OUT, "PNG")
 
 
