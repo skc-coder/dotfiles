@@ -3,8 +3,8 @@
 
 set -e
 
-IMG_DIR="$HOME/Pictures/Clipboard"
-TXT_DIR="$HOME/Documents/Clipboard"
+IMG_DIR="$HOME/Clipboard"
+TXT_DIR="$HOME/Clipboard"
 TS="$(date +%Y%m%d_%H%M%S)"
 
 TYPES="$(wl-paste --list-types 2>/dev/null || true)"
