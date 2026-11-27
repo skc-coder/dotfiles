@@ -12,3 +12,8 @@ logs/pending.json
 *.swp
 *.tmp
 *~
+
+# Runtime locks & temp files
+*.lock
+*.OYQZsP
+*copyq_tab_*.dat
