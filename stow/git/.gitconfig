@@ -1,0 +1,9 @@
+[user]
+	email = 84ya+github@Proton.me
+	name = skc-coder
+[credential "https://github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/usr/bin/gh auth git-credential

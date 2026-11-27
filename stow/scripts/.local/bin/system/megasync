@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# megasync - Wrapper script for MEGAsync under Sway
+# megasync - Wrapper script for MEGAsync under Wayland/Sway
 
-if ! pgrep -x "megasync" > /dev/null; then
-    QT_QPA_PLATFORM=xcb /usr/bin/megasync "$@" &
+if ! pgrep -f "^/usr/bin/megasync" > /dev/null; then
+    QT_QPA_PLATFORM="wayland;xcb" /usr/bin/megasync "$@" &
 else
-    swaymsg '[app_id="(?i)megasync"] focus' || swaymsg '[class="(?i)megasync"] focus' || QT_QPA_PLATFORM=xcb /usr/bin/megasync "$@" &
+    swaymsg '[app_id="(?i)megasync"] focus' 2>/dev/null || swaymsg '[class="(?i)megasync"] focus' 2>/dev/null || QT_QPA_PLATFORM="wayland;xcb" /usr/bin/megasync "$@" &
 fi
