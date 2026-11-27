@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# save-clipboard - Save clipboard image or text to a timestamped file.
+
+set -e
+
+IMG_DIR="$HOME/Pictures/Clipboard"
+TXT_DIR="$HOME/Documents/Clipboard"
+TS="$(date +%Y%m%d_%H%M%S)"
+
+TYPES="$(wl-paste --list-types 2>/dev/null || true)"
+
+if echo "$TYPES" | grep -q "^image/png"; then
+    mkdir -p "$IMG_DIR"
+    OUT="$IMG_DIR/clip_${TS}.png"
+    wl-paste --type image/png > "$OUT"
+    notify-send -t 1500 "Clipboard Saved" "$OUT"
+elif echo "$TYPES" | grep -q "^image/"; then
+    mkdir -p "$IMG_DIR"
+    MIME="$(echo "$TYPES" | grep "^image/" | head -n1)"
+    EXT="${MIME#image/}"
+    OUT="$IMG_DIR/clip_${TS}.${EXT}"
+    wl-paste --type "$MIME" > "$OUT"
+    notify-send -t 1500 "Clipboard Saved" "$OUT"
+else
+    TEXT="$(wl-paste 2>/dev/null || true)"
+    if [ -z "$TEXT" ]; then
+        notify-send -t 1500 "Clipboard Empty" "Nothing to save"
+        exit 0
+    fi
+    mkdir -p "$TXT_DIR"
+    OUT="$TXT_DIR/clip_${TS}.txt"
+    printf '%s\n' "$TEXT" > "$OUT"
+    notify-send -t 1500 "Clipboard Saved" "$OUT"
+fi
