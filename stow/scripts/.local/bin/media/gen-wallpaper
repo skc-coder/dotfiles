@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a clean high-contrast charcoal/monochrome dark wallpaper and apply it via swaybg."""
+"""Generate monochrome mathematical art wallpaper (harmonic spirograph + wave interference) and apply via swaybg."""
 
 import math
 import os
@@ -11,45 +11,56 @@ from PIL import Image, ImageDraw, ImageFilter
 W, H = 1920, 1080
 OUT = Path.home() / ".cache" / "wallpaper.png"
 
-# High-contrast charcoal / monochrome palette
 BASE = (13, 17, 23)       # #0d1117
 SURFACE = (22, 27, 34)    # #161b22
-BORDER = (48, 54, 61)     # #30363d
-HIGHLIGHT = (139, 148, 158)
+SILVER = (201, 209, 217)  # #c9d1d9
+MUTED = (139, 148, 158)   # #8b949e
 
 
 def generate() -> None:
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    img = Image.new("RGB", (W, H), BASE)
+    img = Image.new("RGBA", (W, H), (*BASE, 255))
 
-    # Subtle monochrome radial lighting
+    # Subtle radial depth
     glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     gdraw = ImageDraw.Draw(glow)
-    for cx, cy, r in [
-        (int(W * random.uniform(0.2, 0.45)), int(H * random.uniform(0.2, 0.5)), 550),
-        (int(W * random.uniform(0.55, 0.8)), int(H * random.uniform(0.5, 0.8)), 600),
-    ]:
-        gdraw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(*SURFACE, 180))
-    glow = glow.filter(ImageFilter.GaussianBlur(radius=200))
-    img = Image.alpha_composite(img.convert("RGBA"), glow)
+    cx, cy = W // 2, H // 2
+    gdraw.ellipse((cx - 520, cy - 520, cx + 520, cy + 520), fill=(*SURFACE, 220))
+    glow = glow.filter(ImageFilter.GaussianBlur(radius=180))
+    img = Image.alpha_composite(img, glow)
 
-    # Crisp subtle dot grid
-    overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    odraw = ImageDraw.Draw(overlay)
-    step = 48
-    for x in range(step // 2, W, step):
-        for y in range(step // 2, H, step):
-            odraw.ellipse((x - 1, y - 1, x + 1, y + 1), fill=(*BORDER, 90))
+    # 1. Harmonic Lissajous / Spirograph Web
+    art = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(art)
 
-    # Minimalist geometric lines
-    angle = random.uniform(0.2, 0.6)
-    for i in range(3):
-        offset = int(H * (0.25 + i * 0.25))
-        x1, y1 = 0, offset
-        x2, y2 = W, int(offset - W * math.tan(angle) * 0.2)
-        odraw.line((x1, y1, x2, y2), fill=(*HIGHLIGHT, 24), width=1)
+    R = random.uniform(260, 340)
+    r = random.uniform(55, 115)
+    d = random.uniform(140, 240)
+    turns = random.randint(14, 24)
+    steps = 4500
 
-    img = Image.alpha_composite(img, overlay).convert("RGB")
+    pts = []
+    for i in range(steps + 1):
+        t = (i / steps) * turns * 2 * math.pi
+        x = cx + (R - r) * math.cos(t) + d * math.cos(((R - r) / r) * t)
+        y = cy + (R - r) * math.sin(t) - d * math.sin(((R - r) / r) * t)
+        pts.append((x, y))
+
+    draw.line(pts, fill=(*SILVER, 42), width=1)
+
+    # 2. Subtle phase-shifted sine interference waves
+    freq1 = random.uniform(0.003, 0.006)
+    freq2 = random.uniform(0.007, 0.012)
+    phase = random.uniform(0, math.pi)
+    for k in range(18):
+        y_base = H * (0.15 + 0.7 * (k / 17))
+        wave_pts = []
+        for x in range(0, W + 16, 16):
+            y = y_base + 28 * math.sin(x * freq1 + k * 0.35) + 14 * math.cos(x * freq2 + phase)
+            wave_pts.append((x, y))
+        draw.line(wave_pts, fill=(*MUTED, 18), width=1)
+
+    img = Image.alpha_composite(img, art).convert("RGB")
     img.save(OUT, "PNG")
 
 
