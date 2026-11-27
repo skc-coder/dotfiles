@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a clean Catppuccin Mocha dark geometric/glow wallpaper and apply it via swaybg."""
+"""Generate a clean high-contrast charcoal/monochrome dark wallpaper and apply it via swaybg."""
 
 import math
 import os
@@ -11,49 +11,43 @@ from PIL import Image, ImageDraw, ImageFilter
 W, H = 1920, 1080
 OUT = Path.home() / ".cache" / "wallpaper.png"
 
-# Catppuccin Mocha palette
-BASE = (17, 17, 27)       # #11111b (crust)
-SURFACE = (30, 30, 46)    # #1e1e2e (base)
-ACCENTS = [
-    (137, 180, 250),  # blue
-    (180, 190, 254),  # lavender
-    (148, 226, 213),  # teal
-    (203, 166, 247),  # mauve
-    (116, 199, 236),  # sapphire
-]
+# High-contrast charcoal / monochrome palette
+BASE = (13, 17, 23)       # #0d1117
+SURFACE = (22, 27, 34)    # #161b22
+BORDER = (48, 54, 61)     # #30363d
+HIGHLIGHT = (139, 148, 158)
 
 
 def generate() -> None:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     img = Image.new("RGB", (W, H), BASE)
 
-    # Soft ambient radial glows
+    # Subtle monochrome radial lighting
     glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     gdraw = ImageDraw.Draw(glow)
-    c1, c2 = random.sample(ACCENTS, 2)
-    for cx, cy, r, col in [
-        (int(W * random.uniform(0.15, 0.45)), int(H * random.uniform(0.2, 0.5)), 520, c1),
-        (int(W * random.uniform(0.55, 0.85)), int(H * random.uniform(0.5, 0.8)), 580, c2),
+    for cx, cy, r in [
+        (int(W * random.uniform(0.2, 0.45)), int(H * random.uniform(0.2, 0.5)), 550),
+        (int(W * random.uniform(0.55, 0.8)), int(H * random.uniform(0.5, 0.8)), 600),
     ]:
-        gdraw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(*col, 36))
-    glow = glow.filter(ImageFilter.GaussianBlur(radius=180))
+        gdraw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(*SURFACE, 180))
+    glow = glow.filter(ImageFilter.GaussianBlur(radius=200))
     img = Image.alpha_composite(img.convert("RGBA"), glow)
 
-    # Subtle geometric dot grid
+    # Crisp subtle dot grid
     overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     odraw = ImageDraw.Draw(overlay)
     step = 48
     for x in range(step // 2, W, step):
         for y in range(step // 2, H, step):
-            odraw.ellipse((x - 1, y - 1, x + 1, y + 1), fill=(205, 214, 244, 22))
+            odraw.ellipse((x - 1, y - 1, x + 1, y + 1), fill=(*BORDER, 90))
 
-    # Minimalist diagonal accent lines
-    angle = random.uniform(0.25, 0.65)
+    # Minimalist geometric lines
+    angle = random.uniform(0.2, 0.6)
     for i in range(3):
         offset = int(H * (0.25 + i * 0.25))
         x1, y1 = 0, offset
         x2, y2 = W, int(offset - W * math.tan(angle) * 0.2)
-        odraw.line((x1, y1, x2, y2), fill=(*c1, 24), width=2)
+        odraw.line((x1, y1, x2, y2), fill=(*HIGHLIGHT, 24), width=1)
 
     img = Image.alpha_composite(img, overlay).convert("RGB")
     img.save(OUT, "PNG")
