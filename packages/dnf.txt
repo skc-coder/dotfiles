@@ -30,3 +30,4 @@ uv
 stow
 rsms-inter-fonts
 jetbrains-mono-fonts
+pinta
